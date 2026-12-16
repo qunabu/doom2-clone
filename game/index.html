@@ -3,11 +3,24 @@
 <head>
 <meta charset="utf-8">
 <title>Doom II MAP01</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
+<div id="bar">
+  <span>To play: click the screen and press <kbd>Esc</kbd> twice to open the menu, then <kbd>Enter</kbd>. In fullscreen hold <kbd>Esc</kbd> to exit. Move: arrows, fire: <kbd>Ctrl</kbd>, use/open: <kbd>Space</kbd>.</span>
+  <button id="fullscreen" type="button">Fullscreen</button>
+</div>
 <canvas id="screen" width="320" height="200" tabindex="0"></canvas>
 <p id="error" hidden></p>
 <script type="module" src="src/main.js"></script>
+<script>
+  document.getElementById('fullscreen').addEventListener('click', () => {
+    const el = document.documentElement;
+    const p = (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    // keep Esc for the game menu in fullscreen (Chrome/Edge; hold Esc to leave fullscreen)
+    Promise.resolve(p).then(() => navigator.keyboard && navigator.keyboard.lock && navigator.keyboard.lock(['Escape'])).catch(() => {});
+    document.getElementById('screen').focus();
+  });
+</script>
 </body>
 </html>
