@@ -1,0 +1,466 @@
+{
+  "map": "MAP01",
+  "counts": {
+    "things": 200,
+    "linedefs": 1274,
+    "sidedefs": 2041,
+    "vertexes": 1189,
+    "segs": 2233,
+    "ssectors": 698,
+    "nodes": 697,
+    "sectors": 211,
+    "rejectBytes": 5566,
+    "blockmapBytes": 6304
+  },
+  "bounds": {
+    "minX": -248,
+    "maxX": 2176,
+    "minY": -1800,
+    "maxY": 1600
+  },
+  "player1Start": {
+    "x": -192,
+    "y": -192,
+    "angle": 0,
+    "sector": 0,
+    "floor": 0
+  },
+  "thingTypes": [
+    {
+      "type": 1,
+      "count": 1,
+      "skill12": 1,
+      "skill3": 1,
+      "skill45": 1,
+      "name": "Player 1 start"
+    },
+    {
+      "type": 2,
+      "count": 1,
+      "skill12": 1,
+      "skill3": 1,
+      "skill45": 1,
+      "name": "Player 2 start"
+    },
+    {
+      "type": 3,
+      "count": 1,
+      "skill12": 1,
+      "skill3": 1,
+      "skill45": 1,
+      "name": "Player 3 start"
+    },
+    {
+      "type": 4,
+      "count": 1,
+      "skill12": 1,
+      "skill3": 1,
+      "skill45": 1,
+      "name": "Player 4 start"
+    },
+    {
+      "type": 9,
+      "count": 11,
+      "skill12": 0,
+      "skill3": 4,
+      "skill45": 9,
+      "name": "Shotgun guy (SPOS)"
+    },
+    {
+      "type": 11,
+      "count": 10,
+      "skill12": 10,
+      "skill3": 10,
+      "skill45": 10,
+      "name": "Deathmatch start"
+    },
+    {
+      "type": 14,
+      "count": 2,
+      "skill12": 2,
+      "skill3": 2,
+      "skill45": 2,
+      "name": "Teleport destination"
+    },
+    {
+      "type": 15,
+      "count": 1,
+      "skill12": 1,
+      "skill3": 1,
+      "skill45": 1,
+      "name": "see info.c"
+    },
+    {
+      "type": 43,
+      "count": 19,
+      "skill12": 19,
+      "skill3": 19,
+      "skill45": 19,
+      "name": "see info.c"
+    },
+    {
+      "type": 47,
+      "count": 9,
+      "skill12": 9,
+      "skill3": 9,
+      "skill45": 9,
+      "name": "see info.c"
+    },
+    {
+      "type": 48,
+      "count": 1,
+      "skill12": 1,
+      "skill3": 1,
+      "skill45": 1,
+      "name": "Tall techno column (ELEC)"
+    },
+    {
+      "type": 54,
+      "count": 9,
+      "skill12": 9,
+      "skill3": 9,
+      "skill45": 9,
+      "name": "see info.c"
+    },
+    {
+      "type": 65,
+      "count": 1,
+      "skill12": 0,
+      "skill3": 0,
+      "skill45": 0,
+      "name": "Heavy weapon dude (CPOS)"
+    },
+    {
+      "type": 82,
+      "count": 2,
+      "skill12": 0,
+      "skill3": 0,
+      "skill45": 0,
+      "name": "Super shotgun (SGN2)"
+    },
+    {
+      "type": 2001,
+      "count": 5,
+      "skill12": 1,
+      "skill3": 1,
+      "skill45": 1,
+      "name": "Shotgun (SHOT)"
+    },
+    {
+      "type": 2002,
+      "count": 5,
+      "skill12": 0,
+      "skill3": 0,
+      "skill45": 0,
+      "name": "Chaingun (MGUN)"
+    },
+    {
+      "type": 2003,
+      "count": 1,
+      "skill12": 0,
+      "skill3": 0,
+      "skill45": 0,
+      "name": "Rocket launcher (LAUN)"
+    },
+    {
+      "type": 2004,
+      "count": 1,
+      "skill12": 0,
+      "skill3": 0,
+      "skill45": 0,
+      "name": "Plasma gun (PLAS)"
+    },
+    {
+      "type": 2005,
+      "count": 1,
+      "skill12": 1,
+      "skill3": 1,
+      "skill45": 1,
+      "name": "Chainsaw (CSAW)"
+    },
+    {
+      "type": 2007,
+      "count": 8,
+      "skill12": 5,
+      "skill3": 5,
+      "skill45": 5,
+      "name": "Clip (CLIP)"
+    },
+    {
+      "type": 2008,
+      "count": 12,
+      "skill12": 5,
+      "skill3": 5,
+      "skill45": 3,
+      "name": "Shells (SHEL)"
+    },
+    {
+      "type": 2010,
+      "count": 6,
+      "skill12": 0,
+      "skill3": 0,
+      "skill45": 0,
+      "name": "Rocket (ROCK)"
+    },
+    {
+      "type": 2011,
+      "count": 11,
+      "skill12": 5,
+      "skill3": 6,
+      "skill45": 5,
+      "name": "Stimpack (STIM)"
+    },
+    {
+      "type": 2012,
+      "count": 3,
+      "skill12": 3,
+      "skill3": 1,
+      "skill45": 1,
+      "name": "Medikit (MEDI)"
+    },
+    {
+      "type": 2013,
+      "count": 1,
+      "skill12": 1,
+      "skill3": 1,
+      "skill45": 1,
+      "name": "Soulsphere (SOUL)"
+    },
+    {
+      "type": 2014,
+      "count": 11,
+      "skill12": 11,
+      "skill3": 11,
+      "skill45": 11,
+      "name": "Health bonus (BON1)"
+    },
+    {
+      "type": 2015,
+      "count": 20,
+      "skill12": 20,
+      "skill3": 20,
+      "skill45": 20,
+      "name": "Armor bonus (BON2)"
+    },
+    {
+      "type": 2018,
+      "count": 1,
+      "skill12": 1,
+      "skill3": 1,
+      "skill45": 1,
+      "name": "Green armor (ARM1)"
+    },
+    {
+      "type": 2019,
+      "count": 1,
+      "skill12": 1,
+      "skill3": 1,
+      "skill45": 1,
+      "name": "Blue armor (ARM2)"
+    },
+    {
+      "type": 2028,
+      "count": 3,
+      "skill12": 3,
+      "skill3": 3,
+      "skill45": 3,
+      "name": "Floor lamp (COLU)"
+    },
+    {
+      "type": 2035,
+      "count": 6,
+      "skill12": 6,
+      "skill3": 6,
+      "skill45": 6,
+      "name": "Barrel (BAR1)"
+    },
+    {
+      "type": 2046,
+      "count": 1,
+      "skill12": 0,
+      "skill3": 0,
+      "skill45": 0,
+      "name": "Box of rockets (BROK)"
+    },
+    {
+      "type": 2047,
+      "count": 2,
+      "skill12": 0,
+      "skill3": 0,
+      "skill45": 0,
+      "name": "Cell (CELL)"
+    },
+    {
+      "type": 2048,
+      "count": 2,
+      "skill12": 0,
+      "skill3": 0,
+      "skill45": 0,
+      "name": "Box of bullets (AMMO)"
+    },
+    {
+      "type": 3001,
+      "count": 4,
+      "skill12": 1,
+      "skill3": 3,
+      "skill45": 4,
+      "name": "Imp (TROO)"
+    },
+    {
+      "type": 3002,
+      "count": 1,
+      "skill12": 0,
+      "skill3": 0,
+      "skill45": 0,
+      "name": "Demon (SARG)"
+    },
+    {
+      "type": 3004,
+      "count": 25,
+      "skill12": 10,
+      "skill3": 11,
+      "skill45": 15,
+      "name": "Zombieman (POSS)"
+    }
+  ],
+  "thingsBySkill": {
+    "skill 1-2 (flag 1)": 129,
+    "skill 3 (flag 2)": 135,
+    "skill 4-5 (flag 4)": 142,
+    "multiplayer only (flag 16)": 48
+  },
+  "linedefSpecials": {
+    "11": 1,
+    "19": 1,
+    "31": 4,
+    "48": 3,
+    "63": 1,
+    "90": 2,
+    "97": 7,
+    "103": 1,
+    "117": 6,
+    "120": 4,
+    "123": 3
+  },
+  "sectorSpecials": {
+    "1": 4,
+    "8": 10,
+    "9": 3,
+    "13": 1,
+    "17": 2
+  },
+  "sectorTags": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    18
+  ],
+  "lightLevels": {
+    "112": 5,
+    "128": 27,
+    "144": 55,
+    "160": 23,
+    "176": 24,
+    "192": 27,
+    "200": 1,
+    "208": 5,
+    "224": 7,
+    "255": 37
+  },
+  "wallTextures": [
+    "A-BRICK3",
+    "AQCONC09",
+    "AQCONC11",
+    "AQCONC12",
+    "AQCONC14",
+    "AQCONC16",
+    "AQDOOR02",
+    "AQMETL03",
+    "AQMETL12",
+    "AQMETL13",
+    "AQMETL18",
+    "AQMETL19",
+    "AQMETL29",
+    "AQPANL01",
+    "AQPANL03",
+    "AQPANL10",
+    "AQPIPE02",
+    "AQPIPE09",
+    "AQPIPE11",
+    "AQRUST08",
+    "AQSECT08",
+    "AQSUPP01",
+    "AQSUPP10",
+    "AQSUPP11",
+    "ASHWALL4",
+    "BASE2",
+    "BIGDOOR1",
+    "BROWNHUG",
+    "COMPSPAN",
+    "DOOR3",
+    "DOORTRAK",
+    "DOPUNK4",
+    "EXITSGN2",
+    "LITE3",
+    "LITE5",
+    "LITEBLU1",
+    "LITEBLU4",
+    "PLANET1",
+    "PLAT1",
+    "ROCK4",
+    "SHAWN1",
+    "SILVER1",
+    "SILVER2",
+    "SKY1",
+    "SPACEW3",
+    "SW1COMP",
+    "SW2COMP",
+    "TEKWALL1",
+    "TEKWALL2",
+    "TEKWALL4",
+    "WFALL1"
+  ],
+  "flats": [
+    "AQF001",
+    "AQF007",
+    "AQF012",
+    "AQF018",
+    "AQF024",
+    "AQF026",
+    "AQF028",
+    "AQF030",
+    "AQF036",
+    "AQF057",
+    "AQF058",
+    "AQF068",
+    "AQF071",
+    "AQF072",
+    "AQF075",
+    "AQF076",
+    "CEIL5_1",
+    "CEIL5_2",
+    "FLAT20",
+    "FLAT22",
+    "FLAT23",
+    "FLOOR5_2",
+    "FWATER1",
+    "F_SKY1",
+    "MFLR8_2",
+    "RROCK19",
+    "SLIME14",
+    "STEP2",
+    "TLITE6_5"
+  ],
+  "usesSky": true
+}

@@ -1,0 +1,13 @@
+body {
+  background: #000;
+  margin: 0;
+}
+
+#screen {
+  display: block;
+  margin: 0 auto;
+  width: 960px;
+  height: 720px;
+  image-rendering: pixelated;
+  cursor: none;
+}
