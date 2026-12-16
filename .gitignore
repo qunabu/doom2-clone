@@ -1,6 +1,7 @@
 wad/*.wad
 wad/*.WAD
 !wad/freedoom2.wad
+!wad/doom2.wad
 references/DOOM/
 game/shots/
 .DS_Store
