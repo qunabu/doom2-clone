@@ -29,14 +29,17 @@ Dane pochodzą z transkryptów Qwen Code (`~/.qwen/projects/*doom2-clone`), z PR
 
 | | Orkiestrator | Podagenci (190 sesji) | Razem |
 |---|---|---|---|
-| Okno czasowe | 12.12 11:28 → 16.12 09:51 UTC | 12.12 15:19 → 16.12 09:29 | **ok. 94 h zegarowo** |
+| Okno czasowe | 12.12 11:28 → 16.12 09:51 UTC | 12.12 15:19 → 16.12 09:29 | 94 h zegarowo, ale to nie jest czas pracy (patrz niżej) |
 | Wywołania modelu | 812 | 6 628 | **7 440** (7 761 odpowiedzi API z ponowieniami) |
-| Czas pracy modelu (suma czasów odpowiedzi) | | | **69,7 h** z 94 h |
+| Czas pracy modelu (suma czasów odpowiedzi) | | | **69,7 h** |
+| Aktywny czas pracy (bez przerw dłuższych niż 5 min) | | | **ok. 70 h** |
 | Tokeny wejścia (prompt) | 54,0 M | 428,9 M | **483 M** |
 | … z cache (prefix cache) | 38,7 M | 406,9 M | **445,6 M (92%)** |
 | Najdłuższy prompt | 121 k | 195 k | 195 k z okna 256 k |
 | Tokeny wygenerowane (odpowiedź) | 0,58 M | 10,6 M | **11,2 M** |
 | Tokeny myślenia | 0,42 M | 9,05 M | **9,5 M** |
+
+Czas zegarowy (94 h) jest zawyżony. W tym czasie na PC szły też inne projekty, Strata była restartowana, a orkiestrator czasem całą noc czekał na odpowiedź na pytanie. Dlatego liczę aktywny czas: suma odstępów między kolejnymi zdarzeniami w transkryptach, z pominięciem przerw dłuższych niż 5 min. Wychodzi ok. 70 h, prawie dokładnie tyle co suma czasów odpowiedzi modelu (69,7 h). Model nie miał wyłączności na GPU, więc część z tych 70 h mogła być czekaniem w kolejce za innymi projektami. Realny czas jest więc raczej niższy niż wyższy.
 
 Średnio wychodzi ok. 82 tokenów wyjścia na sekundę. Ta liczba dzieli wszystkie wygenerowane tokeny przez cały czas odpowiedzi, razem z prefillem 37 M tokenów spoza cache.
 
@@ -143,7 +146,7 @@ Wszystkie ceny liczone dla tych samych tokenów: 483 M wejścia (445,6 M z cache
 
 | Model | Stawki za 1 M (wej. / wyj. / cache) | Koszt bez cache | Koszt z cache | Czas całego projektu |
 |---|---|---|---|---|
-| **Lokalny Qwen4 35B-A3B Q5 (2× RTX 3060)** | – | **0 $** + prąd ok. 40 kWh (ok. 10 $) | – | **94 h zmierzone** (69,7 h pracy modelu) |
+| **Lokalny Qwen4 35B-A3B Q5 (2× RTX 3060)** | – | **0 $** + prąd ok. 28 kWh (ok. 7 $) | – | **ok. 70 h aktywnej pracy** (zmierzone) |
 | Qwen4-35B-A3B przez API (Alibaba) | 0,06 / 0,36 / ok. 0,003 | ok. 36 $ | **ok. 11 $** | ok. 20–30 h |
 | GLM 5.3 (Z.ai) | 1,40 / 4,40 / 0,26 | ok. 770 $ | **ok. 260 $** | ok. 25–35 h |
 | Qwen4-Max | 1,50 / 4,24 / – | ok. 810 $ | – | ok. 40–60 h |
