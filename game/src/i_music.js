@@ -8,11 +8,13 @@ import { getAudioContext } from './i_sound.js';
 // Header at 0: 'MUS\x1a', u16 scoreLen @4, u16 scoreStart @6, u16 primary
 // channels @8, u16 secondary @10, u16 instrument count @12, u16 reserved @14,
 // u16[count] instruments @16 (not needed for playback). Events from
-// scoreStart: byte last(bit7) | type(bits 6-4) | channel(bits 3-0); if last
-// is set a variable-length delay follows (7 bits per byte, high bit = more),
-// in tics of 140 Hz. Types: 0 release note (note byte), 1 play note (note
+// scoreStart: byte last(bit7) | type(bits 6-4) | channel(bits 3-0), then the
+// event's data bytes; if last is set a variable-length delay follows the data
+// (7 bits per byte, high bit = more), in tics of 140 Hz, before the next
+// event. Types: 0 release note (note byte), 1 play note (note
 // byte; if bit7 set, a volume byte follows, otherwise reuse the last volume
-// of that channel, initial 127), 2 pitch bend, 3 system event, 4 controller
+// of that channel, initial 127), 2 pitch bend (1 byte), 3 system event
+// (1 byte), 4 controller
 // change (controller 0 = instrument change, controller 3 = channel volume),
 // 5 end of measure, 6 score end, 7 unused. MUS channel 15 = percussion
 // (MIDI channel 9). Little-endian u16.
@@ -38,16 +40,6 @@ export function parseMUS(bytes) {
     const hdr = bytes[p++];
     const type = (hdr >> 4) & 7;
     let ch = hdr & 0x0f;
-    if (hdr & 0x80) {
-      // variable-length delay: 7 bits per byte, high bit = more bytes
-      let delay = 0;
-      let b;
-      do {
-        b = bytes[p++];
-        delay = (delay << 7) | (b & 0x7f);
-      } while (b & 0x80);
-      ticks += delay;
-    }
     if (type === 6) break; // score end
     if (ch === 15) ch = 9; // MUS percussion -> MIDI percussion channel
     const t = ticks / 140;
@@ -77,8 +69,21 @@ export function parseMUS(bytes) {
         chanVol[ch] = val;
         events.push({ t, type: 'volume', ch, vel: val });
       }
+    } else if (type === 2 || type === 3) {
+      p++; // pitch bend / system event: one data byte, ignored
     }
-    // types 2 (pitch bend), 3 (system event), 5 (end of measure), 7: ignored
+    // types 5 (end of measure), 7: no data, ignored
+    if (hdr & 0x80) {
+      // The delay follows the event's data bytes and applies to the NEXT
+      // event: variable-length, 7 bits per byte, high bit = more bytes.
+      let delay = 0;
+      let b;
+      do {
+        b = bytes[p++];
+        delay = (delay << 7) | (b & 0x7f);
+      } while (b & 0x80);
+      ticks += delay;
+    }
   }
 
   const duration = events.length > 0 ? events[events.length - 1].t : 0;

@@ -35,13 +35,13 @@ function buildMus(score, numInstruments = 0) {
 }
 
 test('M17a: parseMUS gives on at t=0 and off at t=1.0', () => {
-  // In MUS the delay precedes its event, so the 140-tick (1 s) delay rides
-  // on the release event: play note 60 vol 100 ch 0 (no delay) -> on at
-  // t=0; release note 60 ch 0 with delay 140 -> off at t=1.0; score end.
+  // In MUS the delay follows the event's data bytes and applies to the next
+  // event: play note 60 vol 100 ch 0 with last bit + delay 140 -> on at t=0;
+  // release note 60 ch 0 -> off at t=1.0; score end.
   const score = [
-    0x10, 0xbc, 100,      // play note: ch 0, type 1 (bits 6-4), note 60 + vol flag, volume 100
-    0x80, 0x81, 0x0c, 60, // release note: ch 0, type 0, delay 140 ticks, note 60
-    0x60                  // score end
+    0x90, 0xbc, 100, 0x81, 0x0c, // play note: last bit, ch 0, type 1, note 60 + vol flag, volume 100, delay 140 ticks
+    0x00, 60,                    // release note: ch 0, type 0, note 60
+    0x60                         // score end
   ];
   const { events, duration } = parseMUS(buildMus(score));
   assert.equal(events.length, 2);
